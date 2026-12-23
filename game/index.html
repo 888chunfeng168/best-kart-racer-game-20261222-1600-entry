@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Comet Cove Kart Cup — sunset kart racing</title>
+<meta name="description" content="Eight karts, three laps of a harbour circuit at dusk. Item boxes, boost pads, drift boosts and a finish line you can cross first.">
+<meta name="theme-color" content="#2b1055">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232b1055'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23ffb02e'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+<style>
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #2b1055;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #game {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: block; touch-action: none; cursor: pointer;
+  }
+  /* Read aloud, never shown: race announcements for screen readers. */
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  #fallback {
+    position: fixed; inset: auto 12px 12px 12px; z-index: 2;
+    color: #fff7e8; background: rgba(24, 14, 54, 0.85);
+    border: 1.5px solid rgba(255, 217, 138, 0.7); border-radius: 14px;
+    padding: 12px 16px; font-size: 15px; line-height: 1.45; display: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" role="img"
+  aria-label="Comet Cove Kart Cup: drive with W A S D or arrow keys, hold Shift to drift, press E to use an item. Eight karts race three laps of a harbour circuit at sunset."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="fallback">Comet Cove Kart Cup needs JavaScript and a canvas to race.
+  Drive with <b>W A S D</b> / arrows, drift with <b>Shift</b>, use items with <b>E</b>.</div>
+<noscript><style>#fallback { display: block; }</style></noscript>
+<script>
+  // If the module below fails to load (very old browser), say so plainly.
+  window.__kartBooted = false;
+  setTimeout(function () {
+    if (!window.__kartBooted) document.getElementById('fallback').style.display = 'block';
+  }, 4000);
+</script>
+<script type="module">
+  import './src/main.js';
+  window.__kartBooted = true;
+</script>
+</body>
+</html>
